@@ -1,0 +1,290 @@
+/* General website styling */
+body
+{margin: 0;
+padding: 0;
+font-family: Arial, Helvetica, sans-serif;
+background-color: #f4f4f4;
+color: #222;
+box-sizing: border-box;
+line-height: 1.6;}
+
+/* Website Header */
+header
+{background-color: #10243a;
+color: white;
+text-align: center;
+padding: 25px;x;}
+
+header h1 
+{font-size: 32px;
+margin-bottom: 8px;
+letter-spacing: 1px;}
+header p
+{font-size: 16px;
+color: #d6e2f0;}
+nav
+{margin-top: 20px;}
+
+/* Navigation Menu */
+nav ul
+{list-style: none;
+ display: flex;   
+justify-content: center;
+gap: 30px;}
+
+nav a
+{color: rgb(199, 59, 59);
+text-decoration: none;
+font-weight: bold;}
+
+/* Welcome section */
+.welcome
+{text-align: center;
+padding: 80px 20px;
+background-color: white;}
+
+/* Read more button */
+.read-more
+{display: inline-block;
+background-color: #d49b28;
+color: white;
+padding: 12px 25px;
+text-decoration: none;
+border-radius: 5px;}
+
+/* Latest news */
+.latest-news
+{padding: 40px;
+text-align: center;}
+
+/* section */
+section
+{text-align: center;
+padding: 30px;
+text-decoration: none;}
+
+/* Footer */
+footer
+{background-color: #10243a;
+color: white;
+text-align: center;
+padding: 30px;}
+
+.news-image
+{width: 100%;
+height: 400px;
+object-fit: cover;
+border-radius: 10px;
+margin-top: 15px;
+margin-bottom: 15px;}
+
+/* NAVIGATION BAR DESIGN */
+nav
+{background-color: #102A43;
+padding: 15px;
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 30px;}
+
+nav a 
+{color: white;
+text-decoration: none;
+font-size: 16px;
+font-weight: bold;
+transition: 0.3s;}
+
+nav a:hover
+{color: #d71920;}
+
+/* RESPONSIVE NAVIGATION */
+@media screen and (max-widith: 768px)
+{
+    nav ul
+    {flex-direction: column;
+    align-items: center;
+gap: 15px;}
+
+nav
+{padding: 15;}
+
+nav ul li
+{display: block;}
+
+.breaking-news
+{flex-direction: column;
+align-items: stretch;
+text-align: center;}
+
+.breaking-label
+{padding: 12px;}
+
+.breaking-text
+{font-size: 13px;
+padding: 12px;}
+
+.news-container
+{grid-template-columns: repeat(2, 1fr);}
+
+}
+@media (max-width: 500px)
+{
+.news-container
+{grid-template-columns: 1fr;}
+}
+
+
+    
+
+    
+.logo
+{display: flex;
+align-items: center;
+justify-content: center;
+gap: 12px;
+font-size: 30px;
+font-weight: bold;}
+
+.logo-mark
+{background-color: #e63946;
+color: white;
+padding: 10px;
+border-radius: 8px;
+font-size: 20px;
+letter-spacing: 2px;}
+
+.breaking-news
+{display: flex;
+align-items: center;
+background-color: #10243a;
+color: white;
+margin: 20px 0;
+overflow: hidden;}
+
+.breaking-label
+{background-color: #e63946;
+color: white;
+padding: 14px 20px;
+font-weight: bold;
+white-space: nowrap;}
+
+.breaking-text
+{padding: 14px 20px;
+font-size: 15px;
+color: #ffffff;
+background-color: #10243a;
+display: block;
+visibility: visible;
+opacity: 1;
+flex: 1;}
+
+/* LATEST NEWS SECTION */
+.news-section
+{padding: 40px 5%;
+background-color: #f4f4f4;}
+
+.section-heading
+{font-size: 28px;
+color: #222;
+margin-bottom: 25px;
+border-left: 0px solid #e63946;
+padding-left: 12px;}
+
+.news-container
+{display: grid;
+grid-template-columns: repeat(3,1fr);
+gap: 25px;}
+
+.news-card
+{background-color: white;
+border-radius: 8px;
+overflow: hidden;
+box-shadow: 0 3px 10px;
+rgba(0,0,0,0.1)}
+
+.news-card img
+{width: 100%;
+height: 200px;
+object-fit: cover;
+display: block;}
+
+
+.news-content
+{padding: 18px;}
+
+.category
+{color: #e63946;
+font-size: 13px;
+font-weight: bold;}
+
+.news-content h3
+{font-size: 20px;
+margin: 10px 0;}
+
+.news-content p
+{color: #555;
+line-height: 1.6;}
+
+.read-more
+{display: inline-block;
+margin-top: 12px;
+background-color: #e63946;
+color: white;
+padding: 9px 15px;
+text-decoration: none;
+border-radius: 5px;}
+
+.news-content a:hover
+{background-color: #222;
+transform: translateY(-8px);
+box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);}
+
+.search-section
+{padding: 30px 20px;
+background-color: #f5f5f5;}
+
+.search-container
+{max-width: 650px;
+margin: auto;
+display: flex;
+gap: 10px;}
+
+.search-container input
+{flex: 1;
+padding: 14px;
+border: 1px solid #ccc;
+border-radius: 5px;
+font-size: 16;
+outline: none;}
+
+.search-container input:focus
+{border-color: #e63946;}
+
+.search-container button
+{padding: 14px 25px;
+background-color: #e63946;
+color: white;
+border: none;
+border-radius: 5px;
+cursor: pointer;}
+
+.search-container button:hover
+{background-color: #14213d;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   
