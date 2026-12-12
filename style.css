@@ -272,6 +272,56 @@ cursor: pointer;}
 {background-color: #14213d;}
 
 
+/* MOBILE RESPONSIVENESS */
+@media screen and (max-width: 768px)
+{
+    *{box-sizing: border-box;}
+
+    html, body 
+    {width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    margin: 0;}
+
+    img 
+    {max-width: 100%;
+    height: auto;}
+}
+
+/* Single column layout on mobile phones */
+@media screen and (max-width: 768px)
+{
+    .news-container
+    {display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    width: 100%;
+    padding: 10px;}
+
+    .news-card
+    {width: 100%;
+    max-width: 100%;
+    margin: 0;}
+
+    .news-card img
+    {width: 100%;
+    height: auto;
+    object-fit: cover;}
+}
+
+
+  
+
+   
+
+
+
+
+
+
+
+
+
 
 
 
