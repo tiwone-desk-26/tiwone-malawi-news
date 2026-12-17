@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Article | Tiwone Malawi News</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <!--Sidebar-->
+        <aside class="sidebar">
+
+        <h2>TIWONE</h2>
+        <p class="logo-text">MALAWI NEWS</p>
+
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="manage-article.html">All Articles</a>
+            <a href="categories.html">Categories</a>
+            <a href="media-library.html">Media Library</a>
+            <a href="settings.html">Setings</a>
+            </nav>
+
+            <a href="#" class="logout"></a>
+            
+            </aside>
+
+            <!-- Main-Content -->
+             <main class="main-content">
+
+                <header class="topbar">
+                    <h2>Add New Article</h2>
+                    <span>Tiwone Malawi News</span>
+                    </header>
+
+                    <!-- Article Form -->
+                     <section class="article-form">
+
+                        <h2>Write Your News Story</h2>
+
+                        <form id="articleForm">
+
+                            <div class="form-group">
+
+                                <label for="title">Article Headline</label> <br>
+
+                                <input type="text" id="title" placeholder="Enter article headline" required>
+
+                                </div> <br>
+
+                                <div class="form-group">
+                                    <label for="category">News category</label> <br>
+
+                                    <select id="category" required> <br>
+
+                                        <option value="">Select category</option>
+
+                                        <option>Politics</option>
+                                        <option>Business</option>
+                                        <option>Education</option>
+                                        <option>Sports</option>
+                                        <option>Entertainment</option>
+                                        <option>Health</option>
+                                        <option>Agriculture</option>
+                                        <option>Environment</option>
+                                        <option>International News</option>
+                                        </select>
+                                        </div> <br>
+
+                                        <div class="form-group">
+                                            <label for="author">Author Name</label> <br>
+                                            
+                                            <input type="text" id="author" placeholder="Enter journalist`s name" required>
+                                            </div> <br>
+
+                                            <!-- Article Image Upload -->
+<div class="form-group">
+
+    <label for="image">Upload Article Photograph</label>
+    <br>
+
+    <input
+        type="file"
+        id="image"
+        accept="image/*"
+    >
+
+</div>
+<br>
+
+<img
+    id="imagePreview"
+    src=""
+    alt="Article image preview"
+    style="display: none; width: 250px; margin-top: 15px; border-radius: 8px;"
+
+    
+
+                                            <div class="form-group">
+                                                <label for="content">Article Content</label> <br>
+
+                                                <textarea id="content" rows="12" placeholder="Write your news story here" required></textarea>
+                                                </div>
+
+                                                <div class="form-buttons">
+                                                    
+                                                    <button type="button" class="draft-btn">Save as Draft</button> <br> <br>
+                                                    <button type="button" id="previewBtn">Preview Article</button> <br> <br>
+                                                    <button type="submit" class="publish-btn">Publish Article</button>
+
+                                                    </div>
+                                                    </form>
+                                                    </section>
+                                                    </main>
+                                                    </div> 
+                                                    
+                                                    <script src="manage-article.js"></script>
+                                                    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth-guard.js"></script>
+
+    
+</body>
+</html>

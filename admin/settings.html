@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | Tiwone Malawi News</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <h2>TIWONE</h2>
+            <p class="logo-text">MALAWI NEWS</p>
+
+            <nav>
+                <a href="index.html">Dashboard</a>
+                <a href="manage-article.html">All Articles</a>
+                <a href="add-article.html">Add New Article</a>
+                <a href="categories.html">Categories</a>
+                <a href="media-library.html">Media Library</a>
+                <a href="settings.html" class="active">Settings</a>
+            </nav>
+
+            <a href="#" class="logout">Logout</a>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <h2>Website Settings</h2>
+                <span>Welcome, Administrator</span>
+            </header>
+
+            <section class="articles">
+
+                <h2>General Settings</h2>
+
+                <form id="settingsForm">
+
+                    <label for="websiteName">Website Name</label>
+                    <input type="text" id="websiteName"
+                    value="Tiwone Malawi News" required>
+
+                    <br><br>
+
+                    <label for="tagline">Website Tagline</label>
+                    <input type="text" id="tagline"
+                    value="Your trusted source of information" required>
+
+                    <br><br>
+
+                    <label for="description">Website Description</label>
+                    <textarea id="description"
+                    rows="5"
+                    placeholder="Describe your website"></textarea>
+
+                    <br><br>
+
+                    <label for="adminName">Administrator Name</label>
+                    <input type="text" id="adminName"
+                    placeholder="Enter administrator name">
+
+                    <br><br>
+
+                    <button type="submit">Save Settings</button>
+
+                </form>
+
+                <p id="settingsMessage"></p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="settings.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth-guard.js"></script>
+
+</body>
+</html>

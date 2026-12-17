@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories | Tiwone Malawi News</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <h2>TIWONE</h2>
+            <p class="logo-text">MALAWI NEWS</p>
+
+            <nav>
+                <a href="index.html">Dashboard</a>
+                <a href="manage-article.html">All Articles</a>
+                <a href="add-article.html">Add New Article</a>
+                <a href="categories.html" class="active">Categories</a>
+                <a href="media-library.html">Media Library</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+
+            <a href="#" class="logout">Logout</a>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <h2>Manage Categories</h2>
+                <span>Welcome, Administrator</span>
+            </header>
+
+            <section class="articles">
+                <h2>News Categories</h2>
+                <button id="addCategoryBtn">+ Add New Category</button>
+                <div id="categoryForm" style="display: none; margin: 20px 0;">
+
+    <h3>Add New Category</h3>
+
+    <form id="newCategoryForm">
+
+        <label for="categoryName">Category Name</label>
+        <input type="text" id="categoryName"
+        placeholder="Enter category name" required>
+
+        <br><br>
+
+        <label for="categoryDescription">Description</label>
+        <textarea id="categoryDescription"
+        placeholder="Enter category description" required></textarea>
+
+        <br><br>
+
+        <button type="submit">Save Category</button>
+
+    </form>
+
+</div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category Name</th>
+                            <th>Description</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="categoriesTable"></tbody>
+                        <tr>
+                            <td>Politics</td>
+                            <td>Political news and government updates</td>
+                            <td>Edit | Delete</td>
+                        </tr>
+                        <tr>
+                            <td>Business</td>
+                            <td>Business and economic news</td>
+                            <td>Edit | Delete</td>
+                        </tr>
+                        <tr>
+                            <td>Education</td>
+                            <td>Education and academic news</td>
+                            <td>Edit | Delete</td>
+                        </tr>
+                        <tr>
+                            <td>Sports</td>
+                            <td>Sports news and updates</td>
+                            <td>Edit | Delete</td>
+                        </tr>
+                        <tr>
+                            <td>Entertainment</td>
+                            <td>Music, celebrities and entertainment</td>
+                            <td>Edit | Delete</td>
+                        </tr>
+                        <tr>
+                            <td>Health</td>
+                            <td>Health and medical news</td>
+                            <td>Edit | Delete</td>
+                        </tr>
+                        <tr>
+                            <td>Agriculture</td>
+                            <td>Agriculture and farming news</td>
+                            <td>Edit | Delete</td>
+                        </tr>
+                        <tr>
+                            <td>Environment</td>
+                            <td>Environmental news and climate updates</td>
+                            <td>Edit | Delete</td>
+                        </tr>
+                        <tr>
+                            <td>International News</td>
+                            <td>News from around the world</td>
+                            <td>Edit | Delete</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+        </main>
+    </div>
+    <script src="categories.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth-guard.js"></script>
+
+</body>
+</html>

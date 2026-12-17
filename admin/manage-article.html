@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Articles | Tiwone Malawi News</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <header>
+        <h1>Tiwone Malawi News</h1>
+        <p>Article Management Dashboard</p>
+        </header>
+
+        <main class="manage-container">
+
+            <h2>Manage Articles</h2>
+
+            <a href="add-article.html">+ Add New Article</a>
+
+            <div class="article-stats">
+                <p>Total Articles: <span id="totalArticles">0</span></p>
+                <p>Published Articles: <span id="publishedArticles">0</span></p>
+                <p>Draft Articles: <span id="draftArticles">0</span></p>
+                </div>
+
+                <input type="text" id="searchArticle" placeholder="Search articles by headline">
+                <button type="button" onclick="searchArticles()">Search</button>
+
+                <table>
+                    <thead>
+                        <tr>
+
+                            <th>Headline</th>
+                            <th>Category</th>
+                            <th>Author</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+
+                            </tr>
+                            </thead>
+
+                            <tbody id="articleList">
+                                <!--Articles will appear here-->
+                                </tbody>
+                                </table>
+
+                                </main> 
+                                <script src="manage-article.js"></script>
+                                <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth-guard.js"></script> 
+                                                           
+                               
+
+    
+</body>
+</html>
