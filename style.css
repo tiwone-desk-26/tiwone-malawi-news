@@ -354,6 +354,86 @@ cursor: pointer;}
     }
 }
 
+/* MOBILE NEWS CARD READABILITY */
+@media (max-width: 600px) {
+
+    .news-content {
+        padding: 16px;
+    }
+
+    .category {
+        font-size: 15px;
+    }
+
+    .news-content h3 {
+        font-size: 23px;
+        line-height: 1.4;
+    }
+
+    .news-content p {
+        font-size: 18px;
+        line-height: 1.7;
+    }
+
+    .read-more {
+        font-size: 17px;
+        font-weight: bold;
+    }
+}
+
+/* FULL ARTICLE PAGE */
+.full-article {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.full-article h1 {
+    font-size: 32px;
+    line-height: 1.3;
+    margin: 15px 0;
+}
+
+#articleCategory {
+    color: #e63946;
+    font-weight: bold;
+}
+
+#articleAuthor,
+#articleDate {
+    color: #666;
+    font-size: 15px;
+}
+
+#articleImage {
+    width: 100%;
+    height: auto;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+
+#articleContent {
+    font-size: 19px;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+/* MOBILE FULL ARTICLE */
+@media (max-width: 600px) {
+    .full-article {
+        padding: 15px;
+        margin: 15px auto;
+    }
+
+    .full-article h1 {
+        font-size: 27px;
+    }
+
+    #articleContent {
+        font-size: 19px;
+        line-height: 1.8;
+    }
+}
 
   
 

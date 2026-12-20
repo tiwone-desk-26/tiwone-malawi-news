@@ -91,6 +91,32 @@ if (image) {
             date: new Date().toLocaleString()
         };
 
+
+// Save the new article to Supabase
+const { data: savedArticle, error } = await supabaseClient
+    .from("articles")
+    .insert([{
+        title: title,
+        category: category,
+        author: author,
+        content: content,
+        image_url: imageURL,
+        status: status.toLowerCase()
+    }])
+    .select()
+    .single();
+
+if (error) {
+    console.error("Supabase save error:", error);
+    message.textContent = "Article could not be saved online: " + error.message;
+    message.style.color = "red";
+    return;
+}
+
+// Use the database ID for this article
+article.id = savedArticle.id;
+
+
         const articles = JSON.parse(
             localStorage.getItem("tiwoneArticles") || "[]"
         );
