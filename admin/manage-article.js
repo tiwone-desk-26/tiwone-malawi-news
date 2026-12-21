@@ -92,19 +92,42 @@ if (image) {
         };
 
 
-// Save the new article to Supabase
-const { data: savedArticle, error } = await supabaseClient
-    .from("articles")
-    .insert([{
-        title: title,
-        category: category,
-        author: author,
-        content: content,
-        image_url: imageURL,
-        status: status.toLowerCase()
-    }])
-    .select()
-    .single();
+// Save or update article in Supabase
+let savedArticle;
+let error;
+
+const articleData = {
+    title: title,
+    category: category,
+    author: author,
+    content: content,
+    image_url: imageURL || editingArticle?.image_url || editingArticle?.imageURL || null,
+    status: status.toLowerCase()
+};
+
+if (editingArticle && editingArticle.id) {
+
+    const result = await supabaseClient
+        .from("articles")
+        .update(articleData)
+        .eq("id", editingArticle.id)
+        .select()
+        .single();
+
+    savedArticle = result.data;
+    error = result.error;
+
+} else {
+
+    const result = await supabaseClient
+        .from("articles")
+        .insert([articleData])
+        .select()
+        .single();
+
+    savedArticle = result.data;
+    error = result.error;
+}
 
 if (error) {
     console.error("Supabase save error:", error);
@@ -113,7 +136,6 @@ if (error) {
     return;
 }
 
-// Use the database ID for this article
 article.id = savedArticle.id;
 
 
@@ -168,10 +190,11 @@ article.id = savedArticle.id;
 
 
 // ARTICLE MANAGEMENT SYSTEM
+// Store articles loaded from Supabase
+let articlesCache = [];
 
-// Get saved articles
 function getArticles() {
-    return JSON.parse(localStorage.getItem("tiwoneArticles") || "[]");
+    return articlesCache;
 }
 
 // Display articles
@@ -191,8 +214,8 @@ function displayArticles(articleData = getArticles()) {
             <td>${article.title || ""}</td>
             <td>${article.category || ""}</td>
             <td>${article.author || ""}</td>
-            <td>${article.status || "Draft"}</td>
-            <td>${article.date || "Not available"}</td>
+            <td>${article.status === "published" ? "Published" : "Draft"}</td>
+           <td>${article.created_at ? new Date(article.created_at).toLocaleString() : "Not available"}</td>
             <td>
                 <button type="button" onclick="editArticle('${article.id}')">Edit</button>
                 <button type="button" onclick="deleteArticle('${article.id}')">Delete</button>
@@ -211,13 +234,13 @@ function displayArticles(articleData = getArticles()) {
 
     if (published) {
         published.textContent = getArticles().filter(
-            article => article.status === "Published"
+            article => article.status === "published"
         ).length;
     }
 
     if (drafts) {
         drafts.textContent = getArticles().filter(
-            article => article.status === "Draft"
+            article => article.status === "draft"
         ).length;
     }
 }
@@ -259,27 +282,57 @@ window.editArticle = function(id) {
 
 
 // DELETE ARTICLES
-window.deleteArticle = function(id) {
+window.deleteArticle = async function(id) {
 
     if (!confirm("Are you sure you want to delete this article?")) {
         return;
     }
 
-    const updatedArticles = getArticles().filter(
+    const { error } = await supabaseClient
+        .from("articles")
+        .delete()
+        .eq("id", id);
+
+    if (error) {
+        console.error("Delete error:", error);
+        alert("Article could not be deleted: " + error.message);
+        return;
+    }
+
+    articlesCache = articlesCache.filter(
         article => String(article.id) !== String(id)
     );
 
-    localStorage.setItem("tiwoneArticles", JSON.stringify(updatedArticles));
-
     displayArticles();
+
+    alert("Article deleted successfully!");
 };
 
+// Load articles from Supabase
+async function loadArticles() {
+
+    const articleList = document.getElementById("articleList");
+
+    if (!articleList) return;
+
+    const { data, error } = await supabaseClient
+        .from("articles")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error("Error loading articles:", error);
+        articleList.innerHTML = "<tr><td colspan='6'>Could not load articles.</td></tr>";
+        return;
+    }
+
+    articlesCache = data || [];
+
+    displayArticles();
+}
 
 // Load articles when Manage Articles page opens
-document.addEventListener("DOMContentLoaded", function() {
-    displayArticles();
-});
-
+document.addEventListener("DOMContentLoaded", loadArticles);
 // ARTICLE PREVIEW
 const previewButton = document.getElementById("previewBtn");
 

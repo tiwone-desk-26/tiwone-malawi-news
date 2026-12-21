@@ -40,85 +40,110 @@ function searchnews() {
     });
 }
 
+
 // DISPLAY PUBLISHED ARTICLES
 async function displayPublishedNews() {
+
     const publishedNews = document.getElementById("publishedNews");
     const newsArticles = document.getElementById("newsArticles");
     const sportsArticles = document.getElementById("sportsArticles");
+    const entertainmentArticles = document.getElementById("entertainmentArticles");
 
-    if (!publishedNews && !newsArticles) return;
-    const displayContainer = sportsArticles || newsArticles || publishedNews;
+    // Check whether this page has an article container
+    if (!publishedNews && !newsArticles && !sportsArticles && !entertainmentArticles) {
+        return;
+    }
 
-  const { data: articles, error } = await supabaseClient
-    .from("articles")
-    .select("*")
-    .eq("status", "published")
-    .order("created_at", { ascending: false });
+    // Get published articles from Supabase
+    const { data: articles, error } = await supabaseClient
+        .from("articles")
+        .select("*")
+        .eq("status", "published")
+        .order("created_at", { ascending: false });
 
-if (error) {
-    console.error("Error loading published articles:", error);
-    return;
-};
+    if (error) {
+        console.error("Error loading published articles:", error);
+        return;
+    }
 
-   const newsCategories = [
-    "Politics",
-    "Business",
-    "Education",
-    "Health",
-    "Agriculture",
-    "Environment",
-    "International News"
-];
-const publishedArticles = articles.filter(article =>
-   article.status === "published" &&
-    (
-        (!newsArticles && !sportsArticles) ||
-        (newsArticles && newsCategories.includes(article.category)) ||
-        (sportsArticles && article.category === "Sports")
-    )
-);
-    displayContainer.innerHTML = "";
+    const allArticles = articles || [];
 
-    publishedArticles.forEach(article => {
-        const card = document.createElement("article");
-        card.className = "news-card";
+    // News categories
+    const newsCategories = [
+        "Politics",
+        "Business",
+        "Education",
+        "Health",
+        "Agriculture",
+        "Environment",
+        "International News"
+    ];
 
-     if (article.image_url) {
-    const image = document.createElement("img");
+    // Function to display articles inside a container
+    function renderArticles(container, filteredArticles) {
 
-    image.src = article.image_url;
-    image.alt = article.title || "News photograph";
+        if (!container) return;
 
-    card.appendChild(image);
-}
-        const content = document.createElement("div");
-        content.className = "news-content";
+        container.innerHTML = "";
 
-        const category = document.createElement("span");
-        category.className = "category";
-        category.textContent = article.category || "News";
+        filteredArticles.forEach(article => {
 
-        const heading = document.createElement("h3");
-        heading.textContent = article.title || "";
+            const card = document.createElement("article");
+            card.className = "news-card";
 
-        const paragraph = document.createElement("p");
-        paragraph.textContent = (article.content || "").substring(0, 150);
+            if (article.image_url) {
+                const image = document.createElement("img");
+                image.src = article.image_url;
+                image.alt = article.title || "News photograph";
+                card.appendChild(image);
+            }
 
-       content.append(category, heading, paragraph);
+            const content = document.createElement("div");
+            content.className = "news-content";
 
-// Create full article link
-const readMore = document.createElement("a");
+            const category = document.createElement("span");
+            category.className = "category";
+            category.textContent = article.category || "News";
 
-readMore.href = `article.html?id=${encodeURIComponent(article.id)}`;
-readMore.textContent = "Read Full Article";
-readMore.className = "read-more";
+            const heading = document.createElement("h3");
+            heading.textContent = article.title || "";
 
-content.appendChild(readMore);
-card.appendChild(content);
-        displayContainer.appendChild(card);
-    });
+            const paragraph = document.createElement("p");
+            paragraph.textContent = (article.content || "").substring(0, 150);
+
+            content.append(category, heading, paragraph);
+
+            const readMore = document.createElement("a");
+            readMore.href = `article.html?id=${encodeURIComponent(article.id)}`;
+            readMore.textContent = "Read Full Article";
+            readMore.className = "read-more";
+
+            content.appendChild(readMore);
+            card.appendChild(content);
+            container.appendChild(card);
+        });
+    }
+
+    // Homepage: display all published articles
+    renderArticles(publishedNews, allArticles);
+
+    // News page: display news categories only
+    renderArticles(
+        newsArticles,
+        allArticles.filter(article => newsCategories.includes(article.category))
+    );
+
+    // Sports section: display Sports articles only
+    renderArticles(
+        sportsArticles,
+        allArticles.filter(article => article.category === "Sports")
+    );
+
+    // Entertainment section: display Entertainment articles only
+    renderArticles(
+        entertainmentArticles,
+        allArticles.filter(article => article.category === "Entertainment")
+    );
 }
 
 document.addEventListener("DOMContentLoaded", displayPublishedNews);
-
-
